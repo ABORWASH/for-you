@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رسالة عيوشتي ❤️</title>
+<meta name="claude:search" content="صفحة رسالة حب تفاعلية بالعربي، تتقلب صفحاتها بالضغط على زر، مع قلوب متساقطة في الخلفية. Interactive Arabic love letter.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--night:#120c29;--paper:#fff;--ink:#c2185b;--rose:#ff69b4;--red:#e8102e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--night);font-family:Cairo,Tahoma,sans-serif;overflow-x:hidden}
+main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+#card{width:min(100%,560px);flex:0 1 560px;min-height:0;overflow-y:auto;display:flex;background:var(--paper);border:5px solid var(--rose);border-radius:28px;padding:24px 18px;cursor:pointer}
+#text{margin:auto;width:100%;text-align:center;white-space:pre-line;color:var(--ink);font-weight:700;font-size:clamp(18px,5vw,24px);line-height:1.9}
+#text h1{font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:1.7em;margin-bottom:12px}
+.row{display:flex;gap:12px;align-items:center;color:#fff}
+button{font:700 18px Cairo,Tahoma,sans-serif;border:0;border-radius:999px;padding:10px 24px;color:#fff;background:var(--red);cursor:pointer}
+#prev{background:#3a2d63}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.h{position:fixed;top:-40px;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+@media (prefers-reduced-motion:reduce){.h{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <div id="card"><div id="text" aria-live="polite"></div></div>
+  <div class="row"><button id="prev">السابق</button><span id="num"></span><button id="next">التالي</button></div>
+</main>
+<script>
+const pages=[
+["❤️ عيوشتي ❤️","1/1/2027\nكل سنه وانتي طيبه يحياتي\nوسنه جديده واحنا سوا فيها\nونفضل سوا علطول يبطتي ومنتفرقش ابدا\nواشوفك دايما مبسوطه وفرحانه\nوربنا يخلينا لبعض\nاحب اقولك\n❤️ اني بعشقك يا اغلى حاجه عندي ❤️"],
+["❤️ بطتي ❤️","وقبل ما تكملي الباقي احب اقولك\nفك يو"],
+["❤️ نور عيني ❤️","عارفة؟\nمن الحاجات الحلوة في يومي\nإني بلاقي نفسي مبتسم\nكل ما افتكرك أو أشوف اسمك.\nحاجة بسيطة،\nبس بتفرق معايا جدًا."],
+["💖 حياتي 💖","يمكن مش بعرف أعبر دايمًا،\nبس بجد وجودك ليه تأثير جميل.\nانتي من الناس اللي لما تتكلم\nبتخلي الدنيا أهدى وأجمل شوية."],
+["🌷 نور عيني 🌷","في ناس كتير بنقابلهم،\nلكن قليل أوي اللي يسيبوا أثر حلو.\nوأعتقد إنك من الناس\nاللي مستحيل تتنسي بسهولة ❤️"],
+["💕 بطتي 💕","كل اللي أتمنّاه\nإنك تفضلي مبسوطة دايمًا.\nوأي يوم يكون صعب عليكي،\nافتكري إنك شخص مميز جدًا\nوأحسن بكتير مما بتتخيلي 🌹"],
+["❤️ عيوشتي ❤️","من أجمل الصدف في حياتي\nإني عرفتك،\nوكل يوم بمر بيأكدلي\nقد إيه انتي شخص مميز 🌹"],
+["💖 نور عيني 💖","لما بفكر في حد جميل\nفي أخلاقه وروحه،\nبيجي اسمك أول حد في بالي ✨❤️"],
+["🌷 حياتي 🌷","وجودك بيضيف سعادة للمكان،\nوكلامك اللطيف بيخلي اليوم أحلى\nبكتير مما تتخيلي 💕"],
+["💕 بطتي 💕","أتمنى تفضلي دايمًا سعيدة،\nوتحققي كل أحلامك،\nوربنا يكتبلك الخير\nفي كل خطوة في حياتك 🌹✨"],
+["🌹 نن عيني 🌹","كل مرة أشوفك فيها\nبحس إن يومي بقى أحلى.\nيمكن الموضوع بسيط،\nبس بالنسبة ليا بيفرق جدًا."],
+["💞 حياتي 💞","في حاجات كتير حلوة فيكي،\nبس أكتر حاجة بحبها\nهي الراحة اللي بحس بيها\nلما أتكلم معاكي."],
+["✨ روح قلبي ✨","لو طلبوا مني أوصفك بكلمة،\nفغالبًا هقول:\nشخص جميل من جواه قبل أي حاجة ❤️"],
+["💕 طب ب بحبك يا عم 💕","مليش أمنية كبيرة،\nغير إني أشوف الابتسامة\nعلى وشك دايمًا،\nوأفضل سبب ولو صغير\nفي سعادتك ✨🌷"],
+["✨ وآخر حاجة ✨","سنة جديدة، وأنا لسه بختارك.\nكل سنة وانتي أقرب حد لقلبي ❤️"]
+];
+let i=0;
+const $=id=>document.getElementById(id);
+function show(){
+  const [t,b]=pages[i], h=document.createElement('h1');
+  h.textContent=t;
+  $('text').replaceChildren(h,b);
+  $('num').textContent=(i+1)+' / '+pages.length;
+  $('card').scrollTop=0;
+}
+function go(d){i=(i+d+pages.length)%pages.length;show()}
+$('next').onclick=$('card').onclick=()=>go(1);
+$('prev').onclick=()=>go(-1);
+show();
+for(let n=0;n<24;n++){
+  const s=document.createElement('span');
+  s.className='h';
+  s.textContent=['💖','💕','💗','💓'][n%4];
+  s.style.cssText=`left:${Math.random()*95}%;font-size:${16+Math.random()*12}px;animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;
+  document.body.append(s);
+}
+</script>
+</body>
+</html>
